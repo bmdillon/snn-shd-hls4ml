@@ -3,11 +3,6 @@
 Reusable code for SHD dense LIF spiking neural network experiments and hls4ml
 conversion.
 
-This repository is a clean code release: it includes the Python package,
-command-line scripts, tests, and base configuration templates. Generated
-datasets, checkpoints, predictions, logs, HLS projects, experiment outputs, and
-paper draft files are intentionally not tracked.
-
 ## Layout
 
 - `snn_shd/`: reusable package code
