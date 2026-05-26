@@ -1,0 +1,7 @@
+run_id: preprocess_shd_t140_pool70_k10
+out_dir: runs/experiments/preprocess_shd_t140_pool70_k10
+k_folds: 10
+seed: 0
+base_configs:
+  preprocess: runs/configs/base/preprocess_shd_t140_pool70.yaml
+preprocess_overrides: {}

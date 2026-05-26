@@ -1,0 +1,52 @@
+__pycache__/
+*.py[cod]
+*.so
+
+.venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.matplotlib-cache/
+
+# Local SHD data and generated preprocessing outputs.
+data/hdspikes/*
+!data/hdspikes/.gitkeep
+
+# Runtime outputs.
+runs/results/*
+runs/models/*
+runs/logs/*
+runs/predictions/*
+runs/experiments/*
+!runs/results/.gitkeep
+!runs/models/.gitkeep
+!runs/logs/.gitkeep
+!runs/predictions/.gitkeep
+!runs/experiments/.gitkeep
+!runs/experiments/configs/
+!runs/experiments/configs/**
+
+# HLS/Vivado generated files if created outside the standard runs tree.
+*.jou
+*.log
+*.rpt
+*.wdb
+*.bit
+*.hwh
+*.xsa
+*.zip
+*_prj/
+vivado*
+
+# Paper and manuscript artifacts should stay out of the clean code repo.
+draft/
+paper/
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.odt

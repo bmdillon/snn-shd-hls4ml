@@ -1,0 +1,57 @@
+run_id: base_hls_dense_lif
+inputs:
+  preprocess_result: runs/results/preprocess/base.yaml
+  source_training_result: runs/results/train_qat/base.yaml
+  model_checkpoint: runs/models/pytorch/base_materialized.pt
+  reference_predictions_npz: runs/predictions/train_qat/base_test_predictions.npz
+  reference_prediction_key: pred_materialized_fake_quant
+hls:
+  backend: Vitis
+  part: xczu7ev-ffvc1156-2-e
+  clock_period: 7
+  clock_uncertainty: 18%
+  io_type: io_stream
+  project_name: test
+  output_dir: runs/models/hls/base
+  reuse_factor: 1
+  layer_reuse_factors:
+    fc1: 1
+    fc2: 1
+  strategy: Latency
+  layer_strategies:
+    fc1: Latency
+    fc2: Latency
+  granularity: name
+precision:
+  default: ap_fixed<8,4,AP_RND_CONV,AP_SAT>
+  accum: ap_fixed<24,12,AP_RND_CONV,AP_SAT>
+  readout_membrane: ap_fixed<16,7,AP_RND_CONV,AP_SAT>
+  readout_result: ap_fixed<16,7,AP_RND_CONV,AP_SAT>
+evaluation:
+  datasets:
+  - train
+  - val
+  - test
+  max_samples:
+    train: 512
+    val: null
+    test: null
+  debug_n_samples: 16
+  require_fixed_window_reset_constant: true
+  minimum_debug_agreement: 0.9
+  recompile_after_debug: true
+  save_predictions: true
+build:
+  write: true
+  compile: true
+  csim: true
+  synth: false
+  cosim: false
+  validation: false
+  export: false
+  vsynth: false
+  reset: true
+outputs:
+  result_yaml: runs/results/hls/base.yaml
+  log_file: runs/logs/hls/base.log
+  predictions_npz: runs/predictions/hls/base_predictions.npz

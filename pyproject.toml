@@ -1,0 +1,25 @@
+[project]
+name = "snn-shd-hls4ml"
+version = "0.1.0"
+description = "Reusable SHD SNN training and hls4ml conversion workflows"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "h5py",
+  "pyyaml",
+  "torch",
+  "snntorch",
+  "matplotlib",
+  "pandas",
+  "tqdm",
+  "hls4ml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "rich", "tabulate"]
+neurobench = ["neurobench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

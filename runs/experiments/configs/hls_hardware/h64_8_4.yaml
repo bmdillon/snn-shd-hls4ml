@@ -1,0 +1,17 @@
+run_id: hls_hw_h64_8_4
+out_dir: runs/experiments/hls_hw_h64_8_4
+source_qat_dir: runs/experiments/qat_h64_8_4_k10
+fold: 0
+base_configs:
+  hls: runs/configs/base/hls_dense_lif_vitis_zcu102.yaml
+hls_overrides:
+  build:
+    write: true
+    compile: true
+    csim: true
+    synth: true
+    cosim: false
+    validation: false
+    export: true
+    vsynth: true
+    reset: true

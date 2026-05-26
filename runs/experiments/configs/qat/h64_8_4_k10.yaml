@@ -1,0 +1,8 @@
+run_id: qat_h64_8_4_k10
+out_dir: runs/experiments/qat_h64_8_4_k10
+source_fp32_dir: runs/experiments/fp32_h64_k10
+precision: "8_4"
+seed: 0
+base_configs:
+  qat: runs/configs/base/train_qat_dense_lif.yaml
+qat_overrides: {}

@@ -1,0 +1,45 @@
+run_id: base_qat_dense_lif
+inputs:
+  preprocess_result: runs/results/preprocess/base.yaml
+  fp32_result: runs/results/train_fp32/base.yaml
+  fp32_checkpoint: runs/models/pytorch/base_best.pt
+quantization:
+  precision: ap_fixed<8,4,AP_RND_CONV,AP_SAT>
+  accum_precision: ap_fixed<24,12,AP_RND_CONV,AP_SAT>
+  readout_membrane_precision: ap_fixed<16,7,AP_RND_CONV,AP_SAT>
+  readout_result_precision: ap_fixed<16,7,AP_RND_CONV,AP_SAT>
+  materialize_parameters_after_training: true
+  snap_learned_neuron_params_after_each_epoch: true
+training:
+  seed: 0
+  device: auto
+  batch_size: 64
+  n_epochs: 100
+  optimizer:
+    name: adam
+    lr: 0.0003
+    weight_decay: 0.0
+  scheduler:
+    name: cosine
+    eta_min: 5.0e-05
+  loss:
+    name: cross_entropy
+  regularization:
+    beta_l2: 0.0001
+  evaluation:
+    train_accuracy_max_samples: 512
+    compute_fp_reference_during_qat: true
+early_stopping:
+  enabled: true
+  monitor: val_accuracy_qat
+  mode: max
+  patience: 25
+  min_delta: 0.0005
+  restore_best: true
+outputs:
+  checkpoint_best_fake_quant: runs/models/pytorch/base_best_fake_quant.pt
+  checkpoint_last_fake_quant: runs/models/pytorch/base_last_fake_quant.pt
+  checkpoint_materialized: runs/models/pytorch/base_materialized.pt
+  result_yaml: runs/results/train_qat/base.yaml
+  log_file: runs/logs/train_qat/base.log
+  predictions_npz: runs/predictions/train_qat/base_test_predictions.npz

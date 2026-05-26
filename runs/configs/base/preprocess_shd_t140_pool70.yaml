@@ -1,0 +1,31 @@
+run_id: base_preprocess_shd_t140_pool70
+data:
+  shd_dir: data/hdspikes
+  train_file: data/hdspikes/shd_train.h5
+  test_file: data/hdspikes/shd_test.h5
+  allow_gzip_decompress: true
+preprocessing:
+  timesteps: 140
+  sample_duration_s: 1.4
+  n_input_channels: 70
+  channel_mapping: pool
+  channel_pooling:
+    start: 0
+    stop: 700
+    pool_size: 10
+    scale: average
+  binary_input: true
+  force_preprocess: false
+split:
+  seed: 0
+  mode: kfold
+  n_folds: 10
+  fold_index: 0
+  stratified: true
+  n_test: 2264
+  shuffle_train: true
+  shuffle_test: false
+outputs:
+  result_dir: runs/results/preprocess/base
+  result_yaml: runs/results/preprocess/base.yaml
+  log_file: runs/logs/preprocess/base.log

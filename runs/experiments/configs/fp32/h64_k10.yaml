@@ -1,0 +1,8 @@
+run_id: fp32_h64_k10
+out_dir: runs/experiments/fp32_h64_k10
+source_preprocess_dir: runs/experiments/preprocess_shd_t140_pool70_k10
+hidden: 64
+seed: 0
+base_configs:
+  fp32: runs/configs/base/train_fp32_dense_lif.yaml
+fp32_overrides: {}

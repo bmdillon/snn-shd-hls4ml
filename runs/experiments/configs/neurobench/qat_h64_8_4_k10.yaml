@@ -1,0 +1,8 @@
+run_id: neurobench_qat_h64_8_4_k10
+out_dir: runs/experiments/neurobench_qat_h64_8_4_k10
+source_model_dir: runs/experiments/qat_h64_8_4_k10
+neurobench_overrides:
+  evaluation:
+    dataset: test
+    batch_size: 64
+    max_samples: null
