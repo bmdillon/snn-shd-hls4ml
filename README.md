@@ -60,9 +60,6 @@ python scripts/run_hls.py --config runs/configs/base/hls_dense_lif_vitis_zcu102.
 The k-fold scripts are also available under `scripts/`; pass them configs that
 extend the same base templates.
 
-For an executable walkthrough that writes compact demo configs and runs the
-single-stage workflow end to end, see `notebooks/end_to_end_demo.ipynb`.
-
 ## Tests
 
 ```bash
