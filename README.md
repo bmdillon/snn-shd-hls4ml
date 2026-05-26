@@ -1,6 +1,6 @@
 # SNN SHD hls4ml
 
-Reusable code for SHD dense LIF spiking neural network experiments and hls4ml
+SHD dense LIF spiking neural network experiments and hls4ml
 conversion.
 
 ## Layout
